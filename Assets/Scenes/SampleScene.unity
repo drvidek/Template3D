@@ -315,6 +315,7 @@ GameObject:
   - component: {fileID: 792004293}
   - component: {fileID: 792004292}
   - component: {fileID: 792004299}
+  - component: {fileID: 792004300}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -336,8 +337,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterMove
   speedWalk: 4
   speedRun: 8
-  gravity: 9.81
-  jumpPower: 10
 --- !u!114 &792004293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -484,6 +483,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterJump
   jumpPower: 10
   gravity: 9.81
+  yVelocity: 0
+--- !u!114 &792004300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792004291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f47734f022858498f9120ece83d4ccf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterJetpack
+  fuel:
+    valueMaximum: 5
+    valueCurrent: 5
+    onFull:
+      m_PersistentCalls:
+        m_Calls: []
+    onEmpty:
+      m_PersistentCalls:
+        m_Calls: []
+  acceleration: 15
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0

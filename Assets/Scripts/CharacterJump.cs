@@ -9,7 +9,7 @@ public class CharacterJump : MonoBehaviour
     public float gravity = 9.81f;
 
     // Track the character's vertical velocity.
-    private float yVelocity = 0f;
+    public float yVelocity = 0f;
 
     // Reference to the CharacterController component.
     private CharacterController characterController;
