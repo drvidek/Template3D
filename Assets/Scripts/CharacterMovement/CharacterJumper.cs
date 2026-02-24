@@ -25,7 +25,7 @@ public class CharacterJumper : MonoBehaviour
 
     void TryToJump()
     {
-        if (characterMover.isGrounded)
+        if (characterMover.wasGrounded)
         {
             motion = characterMover.GetCurrentMotion();
             motion.y = jumpPower;

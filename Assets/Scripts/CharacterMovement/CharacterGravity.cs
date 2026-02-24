@@ -16,7 +16,7 @@ public class CharacterGravity : MonoBehaviour
     void Update()
     {
         motion.y = characterMover.GetLastMovement().y - gravity * Time.deltaTime;
-        if (characterMover.isGrounded)
+        if (characterMover.wasGrounded)
         {
             motion.y = -1f;
         }

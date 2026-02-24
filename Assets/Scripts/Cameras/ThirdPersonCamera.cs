@@ -46,6 +46,10 @@ public class ThirdPersonCamera : MonoBehaviour
     /// <param name="active"></param>
     public void ToggleActive(bool active)
     {
+        if (!camera)
+        {
+            camera = GetComponentInChildren<Camera>();
+        }
         camera.enabled = active;
     }
 
@@ -62,6 +66,10 @@ public class ThirdPersonCamera : MonoBehaviour
         //Get the two transforms for our camera and boom
         cameraTransform = camera.transform;
         boomTransform = transform.GetChild(0);
+
+        currentCameraZoom = cameraZoomIdeal;
+
+        cameraTransform.localPosition = new(0, 0, -currentCameraZoom);
     }
 
     private void Update()

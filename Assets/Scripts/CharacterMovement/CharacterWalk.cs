@@ -2,24 +2,27 @@ using UnityEngine;
 
 public class CharacterWalk : MonoBehaviour
 {
+    [Tooltip("The source of the movement input. If left empty, the character will not move.")]
+    public CharacterInput characterInput;
+
     public float speed = 3f;
 
     private CharacterMover characterMover;
-
-    private Vector3 movement = new();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         characterMover = GetComponent<CharacterMover>();
+        characterInput = GetComponent<CharacterInput>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        movement.x = Input.GetAxis("Horizontal");
-        movement.z = Input.GetAxis("Vertical");
-
-        characterMover.AddMotion(movement * speed);
+        if (!characterInput)
+        {
+            return;
+        }
+        characterMover.AddMotion(characterInput.movementInput * speed);
     }
 }

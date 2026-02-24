@@ -30,6 +30,10 @@ public class FirstPersonCamera : MonoBehaviour
     /// <param name="active"></param>
     public void ToggleActive(bool active)
     {
+        if (!camera)
+        {
+            camera = GetComponent<Camera>();
+        }
         camera.enabled = active;
     }
 

@@ -1,4 +1,3 @@
-using System.ComponentModel;
 using UnityEngine;
 
 public class CharacterMover : MonoBehaviour
@@ -9,7 +8,11 @@ public class CharacterMover : MonoBehaviour
 
     private Vector3 movementLastFrame = new();
 
-    public bool isGrounded;
+    /// <summary>
+    /// Whether the character is grounded or not. This is updated at the end of each frame, so it will be accurate for the next frame's movement calculations.
+    /// </summary>
+    [HideInInspector]
+    public bool wasGrounded;
 
     void Start()
     {
@@ -20,13 +23,13 @@ public class CharacterMover : MonoBehaviour
     void LateUpdate()
     {
         characterController.Move(movementThisFrame * Time.deltaTime);
-        isGrounded = characterController.isGrounded;
+        wasGrounded = characterController.isGrounded;
         movementLastFrame = movementThisFrame;
         movementThisFrame = new();
     }
     
     /// <summary>
-    /// Add motion to the Character Mover for this frame.
+    /// Add motion to the Character Mover for this frame. Delta time is accounted for later, do not use it here.
     /// </summary>
     /// <param name="motion"></param>
     public void AddMotion(Vector3 motion)

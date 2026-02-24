@@ -317,6 +317,7 @@ GameObject:
   - component: {fileID: 792004299}
   - component: {fileID: 792004300}
   - component: {fileID: 792004302}
+  - component: {fileID: 792004303}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -336,7 +337,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64fe15e7cc23e408e95831e1705f5c9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraSelector
-  selection: 1
+  selection: 0
 --- !u!143 &792004294
 CharacterController:
   m_ObjectHideFlags: 0
@@ -468,6 +469,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac3ab4edacda64db794cd6410d2cfd10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterWalk
+  characterInput: {fileID: 0}
   speed: 3
 --- !u!114 &792004300
 MonoBehaviour:
@@ -494,7 +496,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1499c3f770668435e98c41604cff2602, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterMover
-  isGrounded: 0
+  wasGrounded: 0
 --- !u!114 &792004302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -508,6 +510,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterJumper
   jumpPower: 10
+--- !u!114 &792004303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792004291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d4daaf48f40b4ce2b491800520ff16a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputFromPlayer
+  movementInput: {x: 0, y: 0, z: 0}
+  directionReference: {fileID: 0}
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0

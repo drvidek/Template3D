@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CameraSelector : MonoBehaviour
@@ -20,7 +18,7 @@ public class CameraSelector : MonoBehaviour
     private ThirdPersonCamera thirdPersonCamera;
 
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         //Lock the mouse cursor to the centre of the screen and make it invisible
         Cursor.lockState = CursorLockMode.Locked;
