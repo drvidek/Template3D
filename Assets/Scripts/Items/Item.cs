@@ -9,7 +9,7 @@ using UnityEngine;
 
 // The CreateAssetMenu attribute adds the ability to create this ScriptableObject as an asset 
 // Right-clicking in the project window and selecting Create > RunePets > New Item
-[CreateAssetMenu(fileName = "New Item", menuName = "RunePets/New Item")]
+[CreateAssetMenu(fileName = "New Item", menuName = "Scriptable Objects/New Item")]
 public class Item : ScriptableObject
 {
     [Tooltip("The name of the item")]

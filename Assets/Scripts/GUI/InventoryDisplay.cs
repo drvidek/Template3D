@@ -1,17 +1,16 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.Events;
 
 public class InventoryDisplay : MonoBehaviour
 {
     public Item[] items;
 
     public Transform itemDisplayContainer;
-    public ItemDisplay itemDisplayPrefab;
+    public InventoryDisplayItem itemDisplayPrefab;
 
-    public Image displayIcon;
-
-    public TextMeshProUGUI nameLabel, descriptionLabel, detailsLabel;
+    public UnityEvent<Item> onItemSelected;
 
     void Start()
     {
@@ -22,22 +21,19 @@ public class InventoryDisplay : MonoBehaviour
     {
         foreach (Item item in items)
         {
-            ItemDisplay itemDisplay = Instantiate(itemDisplayPrefab, itemDisplayContainer);
+            InventoryDisplayItem itemDisplay = Instantiate(itemDisplayPrefab, itemDisplayContainer);
             itemDisplay.DisplayItem(item);
-            itemDisplay.GetComponent<Button>().onClick.AddListener(delegate { DisplayItem(item); });
+            itemDisplay.GetComponent<Button>().onClick.AddListener(delegate { SelectItem(item); });
         }
     }
 
-    public void DisplayItem(Item item)
+    public void SelectItem(Item item)
     {
         if (!item)
         {
             return;
         }
-        displayIcon.sprite = item.itemIcon;
-        nameLabel.text = item.name;
-        descriptionLabel.text = item.description;
-        detailsLabel.text = $"${item.sellValue} / {item.weight}kg";
+        onItemSelected.Invoke(item);
     }
 
     public void Close()

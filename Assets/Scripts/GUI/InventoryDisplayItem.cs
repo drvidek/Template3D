@@ -1,8 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ItemDisplay : MonoBehaviour
+public class InventoryDisplayItem : MonoBehaviour
 {
+    public Item item;
     public Image image;
 
     public void DisplayItem(Item item)
@@ -11,6 +12,7 @@ public class ItemDisplay : MonoBehaviour
         {
             return;
         }
+        this.item = item;
         image.sprite = item.itemIcon;
     }
 }
