@@ -6,7 +6,7 @@ public class InventoryDisplayItem : MonoBehaviour
     public Item item;
     public Image image;
 
-    public void DisplayItem(Item item)
+    public void SetFromItem(Item item)
     {
         if (!item)
         {

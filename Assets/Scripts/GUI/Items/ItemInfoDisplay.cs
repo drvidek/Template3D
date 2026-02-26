@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class SelectedItemDisplay : MonoBehaviour
+public class ItemInfoDisplay : MonoBehaviour
 {
     public Image displayIcon;
 

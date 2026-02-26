@@ -4,11 +4,10 @@ using UnityEngine.Events;
 
 public class Inventory : MonoBehaviour
 {
-    private List<Item> items = new List<Item>();
-
+    [SerializeField] private List<Item> items = new List<Item>();
     public UnityEvent<Item> onItemAdded;
     public UnityEvent<Item> onItemRemoved;
-    
+
     public List<Item> GetItems()
     {
         return items;

@@ -1,12 +1,12 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "HealthItem", menuName = "Scriptable Objects/HealthItem")]
-public class HealthItem : ScriptableObject
+[CreateAssetMenu(fileName = "NewHealthItem", menuName = "Scriptable Objects/New Health Item")]
+public class HealthItem : Item
 {
     public float healAmount;
 
     public void Use(DamageReceiver target)
     {
-        //target.Heal(healAmount);
+        target.Heal(healAmount);
     }
 }

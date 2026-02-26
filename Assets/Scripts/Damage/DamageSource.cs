@@ -2,15 +2,23 @@ using UnityEngine;
 
 public class DamageSource : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public enum Type
     {
-        
+        Melee,
+        Ranged,
+        Magic
     }
 
-    // Update is called once per frame
-    void Update()
+    public enum Source
     {
-        
+        Neutral,
+        Player,
+        Enemy,
     }
+
+    public Type type;
+
+    public Source source;
+
+    public float amount;
 }

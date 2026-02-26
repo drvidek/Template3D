@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 // A ScriptableObject is an asset which can hold data without being attached to a GameObject first.
 // This allows us to define a category of data (in this case, items) and make as many instances of that data as we want.

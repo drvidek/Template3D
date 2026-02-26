@@ -2,16 +2,21 @@ using UnityEngine;
 
 public class DamageReceiver : MonoBehaviour
 {
+    public Meter health;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public bool isHealable;
+
+    public void TakeDamage(float damage)
     {
-        
+        health.Adjust(-damage);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Heal(float healAmount)
     {
-        
+        if (!isHealable)
+        {
+            return;
+        }
+        health.Adjust(healAmount);
     }
 }
