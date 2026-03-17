@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class DamageReceiver : MonoBehaviour
 {
-    public Meter health;
+    [SerializeField] private Meter health;
 
-    public bool isHealable;
+    [SerializeField] private bool isHealable;
 
     public void TakeDamage(float damage)
     {
