@@ -39,7 +39,7 @@ public class Damage : MonoBehaviour
             amountFinal *= Time.deltaTime;
         }
 
-        receiver.TakeDamage(amountFinal);
+        receiver.TakeDamage(amountFinal, source);
     }
 
     private void TryApplyDamage(GameObject gameObject, Applied context)

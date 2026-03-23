@@ -6,8 +6,15 @@ public class DamageReceiver : MonoBehaviour
 
     [SerializeField] private bool isHealable;
 
-    public void TakeDamage(float damage)
+    [SerializeField] private Damage.Source immunity;
+
+    public void TakeDamage(float damage, Damage.Source source)
     {
+        if (source == immunity)
+        {
+            return;
+        }
+
         health.Adjust(-damage);
     }
 
