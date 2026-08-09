@@ -1,22 +1,59 @@
 using UnityEngine;
 
-public class PlayerCharacterInput : CharacterInput
+public class PlayerCharacterInput : MonoBehaviour
 {
-    [Tooltip("The transform that will be used to orient the character's movement, such as a camera. If left empty, the character will move in world space.")]
-    public Transform directionReference;
+    // The direction determined by inputs, modified based on the orientation
+    public Vector3 directionInput;
+
+    // Whether or not a new input has been read this frame
+    private bool directionStored;
+
+    // How to orient the input direction, if at all
+    private CharacterOrientation characterOrientation;
 
     void Start()
     {
-        // From the camera selector, get the transform of the current camera to use as our direction reference for movement.
-        directionReference = GetComponent<CameraSelector>().GetCameraTransform();
+        characterOrientation = GetComponent<CharacterOrientation>();
     }
 
-    void Update()
+    void LateUpdate()
     {
-        movementInput = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
-        if (directionReference)
+        // Indicate we are ready for a new direction next frame
+        directionStored = false;
+    }
+
+    public bool GetJumpPressed()
+    {
+        return Input.GetButtonDown("Jump");
+    }
+
+    public Vector3 GetDirection()
+    {
+        // If we haven't stored a direction this frame...
+        if (!directionStored)
         {
-            movementInput = directionReference.TransformDirection(movementInput);
+            // Mark that we're storing a direction this frame
+            directionStored = true;
+
+            // Get the raw input from the user
+            Vector3 rawInput = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
+            directionInput = rawInput;
+
+            // If we have an orientation to consider...
+            if (characterOrientation)
+            {
+                // Reorient our direction with it
+                directionInput = characterOrientation.RelativeDirection(rawInput);
+
+                // Get rid of any up/down influence
+                directionInput.y = 0;
+
+                // Use the raw input's magnitude with the reoriented direction
+                directionInput = directionInput.normalized * rawInput.magnitude;
+            }
         }
+
+        // Return the direction we calculated (or already stored)
+        return directionInput;
     }
 }

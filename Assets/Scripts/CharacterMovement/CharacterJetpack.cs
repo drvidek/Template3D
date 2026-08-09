@@ -34,7 +34,7 @@ public class CharacterJetpack : MonoBehaviour
             fuel.Adjust(-Time.deltaTime);
 
             // Apply acceleration to the character's y velocity, to make them move upwards while using the jetpack.
-            mover.AddMotion(Vector3.up * acceleration * Time.deltaTime );
+            mover.AddMotion(Vector3.up * acceleration * Time.deltaTime);
         }
     }
 }

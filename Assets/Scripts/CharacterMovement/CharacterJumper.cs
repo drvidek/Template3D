@@ -3,6 +3,7 @@ using UnityEngine;
 public class CharacterJumper : MonoBehaviour
 {
     private CharacterMover characterMover;
+    private PlayerCharacterInput characterInput;
 
     public float jumpPower = 10f;
 
@@ -12,12 +13,13 @@ public class CharacterJumper : MonoBehaviour
     void Start()
     {
         characterMover = GetComponent<CharacterMover>();
+        characterInput = GetComponent<PlayerCharacterInput>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetButtonDown("Jump"))
+        if (characterInput.GetJumpPressed())
         {
             TryToJump();
         }
@@ -27,7 +29,7 @@ public class CharacterJumper : MonoBehaviour
     {
         if (characterMover.wasGrounded)
         {
-            motion = characterMover.GetCurrentMotion();
+            motion = characterMover.movementThisFrame;
             motion.y = jumpPower;
             characterMover.OverrideMotion(motion);
         }
