@@ -4,6 +4,14 @@ public class CharacterOrientation : MonoBehaviour
 {
     public Transform basis;
 
+    public void Start()
+    {
+        if (!basis)
+        {
+            basis = GetComponent<CameraSelector>().GetCameraTransform();
+        }
+    }
+
     public Vector3 Reorient(Vector3 baseDirection)
     {
         // Change the input direction based on the transform's local direction
