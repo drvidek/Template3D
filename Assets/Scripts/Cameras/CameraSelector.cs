@@ -17,6 +17,8 @@ public class CameraSelector : MonoBehaviour
     //Hold our third person camera script
     private ThirdPersonCamera thirdPersonCamera;
 
+    private CharacterOrientation characterOrientation;
+
     // Start is called before the first frame update
     void Awake()
     {
@@ -27,6 +29,8 @@ public class CameraSelector : MonoBehaviour
         //find the two camera scripts in the scene
         firstPersonCamera = FindFirstObjectByType<FirstPersonCamera>();
         thirdPersonCamera = FindFirstObjectByType<ThirdPersonCamera>();
+
+        characterOrientation = GetComponent<CharacterOrientation>();
 
         //set up our starting camera
         SelectCamera(selection);
@@ -53,6 +57,11 @@ public class CameraSelector : MonoBehaviour
                 thirdPersonCamera.ToggleActive(true);
                 firstPersonCamera.ToggleActive(false);
                 break;
+        }
+
+        if (characterOrientation)
+        {
+            characterOrientation.basis = GetCameraTransform();
         }
     }
 

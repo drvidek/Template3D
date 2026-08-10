@@ -785,7 +785,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64fe15e7cc23e408e95831e1705f5c9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraSelector
-  selection: 1
+  selection: 0
 --- !u!143 &792004294
 CharacterController:
   m_ObjectHideFlags: 0
@@ -985,7 +985,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b429feced85b742d2ae5664d8e43a468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterOrientation
-  basis: {fileID: 1094906480}
+  basis: {fileID: 0}
 --- !u!114 &792004305
 MonoBehaviour:
   m_ObjectHideFlags: 0
