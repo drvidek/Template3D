@@ -16,6 +16,6 @@ public class CharacterWalk : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        characterMover.AddMotion(characterInput.GetDirection() * speed);
+        characterMover.AddHorizontalMotion(characterInput.GetDirection() * speed);
     }
 }

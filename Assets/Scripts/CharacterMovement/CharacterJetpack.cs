@@ -11,10 +11,13 @@ public class CharacterJetpack : MonoBehaviour
     // Reference to the CharacterMover component
     private CharacterMover mover;
 
+    private PlayerCharacterInput characterInput;
+
     void Start()
     {
         // Sercure references to the CharacterController and CharacterJump components attached to the same GameObject.
         mover = GetComponent<CharacterMover>();
+        characterInput = GetComponent<PlayerCharacterInput>();
     }
 
     // Update is called once per frame
@@ -28,13 +31,13 @@ public class CharacterJetpack : MonoBehaviour
         }
 
         // If the Jump button (spacebar) is being held down, and we have fuel in the meter...
-        if (Input.GetButton("Jump") && fuel.valueCurrent > 0)
+        if (characterInput.jump.IsHeld() && fuel.valueCurrent > 0)
         {
             // Adjust the fuel meter by the negative of the time that has passed since the last frame, to use up fuel over time.
             fuel.Adjust(-Time.deltaTime);
 
             // Apply acceleration to the character's y velocity, to make them move upwards while using the jetpack.
-            mover.AddMotion(Vector3.up * acceleration * Time.deltaTime);
+            mover.AddVerticalMotion(acceleration * Time.deltaTime);
         }
     }
 }

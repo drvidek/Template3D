@@ -7,7 +7,7 @@ public class CharacterJumper : MonoBehaviour
 
     public float jumpPower = 10f;
 
-    private Vector3 motion;
+    //private Vector3 motion;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,7 +19,7 @@ public class CharacterJumper : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (characterInput.GetJumpPressed())
+        if (characterInput.jump.WasPressed())
         {
             TryToJump();
         }
@@ -29,9 +29,9 @@ public class CharacterJumper : MonoBehaviour
     {
         if (characterMover.wasGrounded)
         {
-            motion = characterMover.movementThisFrame;
-            motion.y = jumpPower;
-            characterMover.OverrideMotion(motion);
+            // motion = characterMover.movementThisFrame;
+            // motion.y = jumpPower;
+            characterMover.SetVerticalMotion(jumpPower);
         }
     }
 }
