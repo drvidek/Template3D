@@ -1,8 +1,16 @@
 using System;
+using UnityEngine;
 
 [Serializable]
 public struct Damage
 {
+    public Damage(float amount, Type type, Source source = Source.Neutral)
+    {
+        this.amount = amount;
+        this.type = type;
+        this.source = source;
+    }
+
     public enum Type
     {
         Melee,
@@ -17,28 +25,47 @@ public struct Damage
         Enemy,
     }
 
-    public float amount;
+    [SerializeField] private float amount;
 
-    public Type type;
+    [SerializeField] private Type type;
 
-    public Source source;
+    [SerializeField] private Source source;
 
-    public Damage OverTime(float seconds)
+    /// <summary>
+    /// The amount of health which should be lost corresponding to the amount of damage. Always negative.
+    /// </summary>
+    /// <returns></returns>
+    public float MotionValue()
     {
-        Damage damage = this;
-        damage.amount *= seconds;
-        return damage;
+        // This is Abstraction. We hide the complex details from the user and provide a simple interface instead.
+        return -Mathf.Abs(amount);
     }
 
-    public float WithWeakness(Type type)
+    /// <summary>
+    /// The amount of health which should be lost corresponding to the amount of damage. Increased if the given type weakness matches the damage type. Always negative.
+    /// </summary>
+    /// <param name="receivingWeakness"></param>
+    /// <returns></returns>
+    public float MotionValue(Type receivingWeakness)
     {
-        float amount = this.amount;
-
-        if (type == this.type)
+        // This is also abstraction. The user doesn't need to know what maths goes into calculating weaknesses.
+        float mv = MotionValue();
+        if (receivingWeakness == type)
         {
-            amount *= 2f;
+            mv *= 2f;
         }
-        
-        return amount;
+        return mv;
+    }
+
+    public void MakePerSecond(float seconds)
+    {
+        // This is Encapsulation. The user cannot directly change 'amount'.
+        // Instead, we provide a context-specific, controlled way to modify it.
+        amount *= seconds;
+    }
+
+    public bool WillAffect(Source receivingSource)
+    {
+        return source != receivingSource;
     }
 }
