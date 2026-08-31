@@ -1,33 +1,8 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
-/// A class to help manage a changing value, that can be between a maximum value and 0.
-/// Useful for health, stamina, fuel, or any other value that can be depleted and refilled.
-/// </summary>
-
-// System.Serializable allows us to edit this class in the Unity Inspector, and use it as a field in other classes.
-[System.Serializable]
-public class Meter
+public class Meter : MonoBehaviour
 {
-    /// <summary>
-    /// Create a new Meter with the given maximum value. Optionally pass a boolean to start with a current value of 0.
-    /// </summary>
-    /// <param name="maximum"></param>
-    /// <param name="full"></param>
-    public Meter(float maximum, bool full = true)
-    {
-        // Set the maximum value
-        valueMaximum = maximum;
-
-        // If we should fill the meter...
-        if (full)
-        {
-            // Set the current value to the maximum value
-            valueCurrent = valueMaximum;
-        }
-    }
-
     [Tooltip("The maximum value of the meter.")]
     public float valueMaximum;
 
@@ -40,6 +15,9 @@ public class Meter
     [Tooltip("Event invoked when the meter becomes empty.")]
     public UnityEvent onEmpty;
 
+    [Tooltip("Event invoked when the meter changes, passing the 0..1 percentage of how full the meter is.")]
+    public UnityEvent<float> onChange;
+
     /// <summary>
     /// Adjust the current value of the meter by the given amount. The value will be clamped between 0 and the maximum value. 
     /// </summary>
@@ -48,6 +26,8 @@ public class Meter
     {
         // Adjust the current value by the given amount, and clamp it between 0 and the maximum value.
         valueCurrent = Mathf.Clamp(valueCurrent + amount, 0, valueMaximum);
+
+        onChange.Invoke(GetPercent());
 
         // If the current value is now 0...
         if (valueCurrent == 0)
@@ -89,6 +69,7 @@ public class Meter
     public void Set(float value)
     {
         valueCurrent = Mathf.Clamp(value, 0, valueMaximum);
+        onChange.Invoke(GetPercent());
     }
 
     /// <summary>

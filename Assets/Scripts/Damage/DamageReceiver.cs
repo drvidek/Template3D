@@ -1,29 +1,21 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class DamageReceiver : MonoBehaviour
 {
-    [SerializeField] private Meter health;
+    public Damage.Source immunity;
 
-    [SerializeField] private bool isHealable;
+    public Damage.Type weakness;
 
-    [SerializeField] private Damage.Source immunity;
+    public UnityEvent<float> onDamageReceived;
 
-    public void TakeDamage(float damage, Damage.Source source)
+    public void TakeDamage(Damage damage)
     {
-        if (source == immunity)
+        if (damage.source == immunity)
         {
             return;
         }
 
-        health.Adjust(-damage);
-    }
-
-    public void Heal(float healAmount)
-    {
-        if (!isHealable)
-        {
-            return;
-        }
-        health.Adjust(healAmount);
+        onDamageReceived.Invoke(-damage.WithWeakness(weakness));
     }
 }

@@ -7,6 +7,6 @@ public class HealthItem : Item
 
     public void Use(DamageReceiver target)
     {
-        target.Heal(healAmount);
+        
     }
 }

@@ -1,6 +1,7 @@
-using UnityEngine;
+using System;
 
-public class Damage : MonoBehaviour
+[Serializable]
+public struct Damage
 {
     public enum Type
     {
@@ -16,68 +17,28 @@ public class Damage : MonoBehaviour
         Enemy,
     }
 
-    public enum Applied
-    {
-        Instantly,
-        PerSecond
-    }
+    public float amount;
 
     public Type type;
 
     public Source source;
 
-    public Applied applied;
-
-    public float amount;
-
-    public void Apply(DamageReceiver receiver)
+    public Damage OverTime(float seconds)
     {
-        float amountFinal = amount;
+        Damage damage = this;
+        damage.amount *= seconds;
+        return damage;
+    }
 
-        if (applied == Applied.PerSecond)
+    public float WithWeakness(Type type)
+    {
+        float amount = this.amount;
+
+        if (type == this.type)
         {
-            amountFinal *= Time.deltaTime;
+            amount *= 2f;
         }
-
-        receiver.TakeDamage(amountFinal, source);
+        
+        return amount;
     }
-
-    private void TryApplyDamage(GameObject gameObject, Applied context)
-    {
-        if (context != applied)
-        {
-            return;
-        }
-
-        if (gameObject.GetComponent<DamageReceiver>())
-        {
-            Apply(gameObject.GetComponent<DamageReceiver>());
-        }
-    }
-
-    void OnCollisionEnter(Collision collision)
-    {
-        TryApplyDamage(collision.gameObject, Applied.Instantly);
-    }
-
-    void OnCollisionStay(Collision collision)
-    {
-        TryApplyDamage(collision.gameObject, Applied.PerSecond);
-    }
-
-    void OnTriggerEnter(Collider other)
-    {
-        TryApplyDamage(other.gameObject, Applied.Instantly);
-    }
-
-    void OnTriggerStay(Collider other)
-    {
-        TryApplyDamage(other.gameObject, Applied.PerSecond);
-    }
-
-    void OnParticleCollision(GameObject other)
-    {
-        TryApplyDamage(other.gameObject, Applied.Instantly);
-    }
-
 }
