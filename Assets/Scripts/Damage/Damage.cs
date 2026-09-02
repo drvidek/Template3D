@@ -57,11 +57,11 @@ public struct Damage
         return mv;
     }
 
-    public void MakePerSecond(float seconds)
+    public Damage MakePerSecond(float seconds)
     {
         // This is Encapsulation. The user cannot directly change 'amount'.
         // Instead, we provide a context-specific, controlled way to modify it.
-        amount *= seconds;
+        return new Damage(amount * seconds, type, source);
     }
 
     public bool WillAffect(Source receivingSource)

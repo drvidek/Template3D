@@ -21,12 +21,14 @@ public class DamageSource : MonoBehaviour
 
         if (gameObject.GetComponent<DamageReceiver>())
         {
+            Damage finalDamage = damage;
+
             if (applied == Applied.PerSecond)
             {
-                damage.MakePerSecond(Time.fixedDeltaTime);
+                finalDamage = damage.MakePerSecond(Time.fixedDeltaTime);
             }
 
-            gameObject.GetComponent<DamageReceiver>().TakeDamage(damage);
+            gameObject.GetComponent<DamageReceiver>().TakeDamage(finalDamage);
         }
     }
 
