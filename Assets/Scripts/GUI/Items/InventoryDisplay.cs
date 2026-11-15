@@ -1,15 +1,23 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.Events;
+
+// This script manages the overall display of our inventory.
+// It handles selecting and discarding items
 
 public class InventoryDisplay : MonoBehaviour
 {
+    // The inventory currently being displayed
     public Inventory currentInventory;
-    public Transform itemDisplayContainer;
-    public InventoryDisplayItem itemDisplayPrefab;
-
+    // The container that will hold icons for each of our inventory items
+    public Transform displayItemContainer;
+    // The prefab used to create inventory item icons
+    public InventoryDisplayItem displayItemPrefab;
+    // Event triggered when an item is selected
     public UnityEvent<Item> onItemSelected;
 
+    // The inventory item currently being previewed
+    private InventoryDisplayItem itemSelected;
+    
     public void OpenFrom(Inventory inventory)
     {
         currentInventory = inventory;
@@ -24,7 +32,7 @@ public class InventoryDisplay : MonoBehaviour
             return;
         }
 
-        if (itemDisplayContainer.childCount > 0)
+        if (displayItemContainer.childCount > 0)
         {
             Debug.LogWarning("InventoryDisplay is already open and populated with items. Close the display before opening again.");
             return;
@@ -32,39 +40,43 @@ public class InventoryDisplay : MonoBehaviour
 
         foreach (Item item in currentInventory.GetItems())
         {
-            InventoryDisplayItem itemDisplay = Instantiate(itemDisplayPrefab, itemDisplayContainer);
-            itemDisplay.SetFromItem(item);
-            itemDisplay.GetComponent<Button>().onClick.AddListener(delegate { SelectItem(item); });
+            // Create a new display item for each item in the inventory,
+            // and place it inside our display container
+            InventoryDisplayItem itemDisplay = Instantiate(displayItemPrefab, displayItemContainer);
+            itemDisplay.Initialize(this, item);
         }
     }
 
-    public void SelectItem(Item item)
+    public void SelectItem(InventoryDisplayItem itemDisplay)
     {
-        if (!item)
+        itemSelected = itemDisplay;
+        onItemSelected.Invoke(itemSelected.item);
+    }
+
+    // Discards the currently selected item from the inventory
+    public void DiscardSelectedItem()
+    {
+        // If no item is selected, do nothing
+        if (!itemSelected)
         {
             return;
         }
-        onItemSelected.Invoke(item);
-    }
+        // Remove the item from the inventory and destroy its display icon
+        currentInventory.RemoveItem(itemSelected.item);
+        Destroy(itemSelected.gameObject);
+        itemSelected = null;
 
-    public void RemoveFromDisplay(Item item)
-    {
-        foreach (Transform child in itemDisplayContainer)
-        {
-            InventoryDisplayItem displayItem = child.GetComponent<InventoryDisplayItem>();
-            if (displayItem && displayItem.item == item)
-            {
-                Destroy(child.gameObject);
-                return;
-            }
-        }
+        // Notify listeners that no item is currently selected
+        onItemSelected.Invoke(null);
     }
 
     public void Close()
     {
-        foreach (Transform child in transform)
+        // Remove all display items from the container
+        foreach (Transform child in displayItemContainer)
         {
             Destroy(child.gameObject);
         }
+        itemSelected = null;
     }
 }
