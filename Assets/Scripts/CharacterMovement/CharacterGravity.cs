@@ -1,35 +1,24 @@
 using UnityEngine;
 
-public class CharacterGravity : MonoBehaviour
+public class CharacterGravity : CharacterMovementBehaviour
 {
     public float gravity = 9.8f;
 
-    private CharacterMover characterMover;
-    private PlayerCharacterInput characterInput;
-
-    //private Vector3 motion = new();
-
-    void Start()
-    {
-        characterMover = GetComponent<CharacterMover>();
-        characterInput = GetComponent<PlayerCharacterInput>();
-    }
-
     void Update()
     {
-        if (characterInput.jump.IsHeld() && characterMover.wasGrounded)
+        if (characterMover.wasGrounded)
         {
             return;
         }
 
         // If the character was grounded...
-        if (characterMover.wasGrounded)
+        if (characterMover.wasGrounded && characterMover.verticalMotion < 0)
         {
             // Just use a very slight downward pull
             characterMover.SetVerticalMotion(-1f);
         }
 
-        // Override motion from the mover
+        // Add gravity to the vertical motion
         characterMover.AddVerticalMotion(-gravity * Time.deltaTime);
     }
 }
